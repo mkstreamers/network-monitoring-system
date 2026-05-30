@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Network Monitor{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .status-badge { padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; }
+    .status-badge-online { background-color: #DEF7EC; color: #03543F; }
+    .status-badge-offline { background-color: #FDE8E8; color: #9B1C1C; }
+    .device-card { background-color: white; padding: 1.5rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: all 0.2s; position: relative; }
+    .device-card:hover { box-shadow: 0 4px 6px rgba(0,0,0,0.1); transform: translateY(-0.25rem); }
+    .section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; }
+    .section-icon { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; color: #4B5563; }
+    .device-grid { display: grid; gap: 1rem; }
+    .device-item { background-color: #F9FAFB; padding: 1rem; border-radius: 0.5rem; border: 1px solid #E5E7EB; }
+    .device-name { font-weight: 500; color: #111827; }
+    .device-ip { font-size: 0.875rem; color: #6B7280; margin-top: 0.25rem; }
+    .section-stats { display: flex; gap: 1rem; margin-bottom: 1rem; }
+    .stat-item { background-color: #F9FAFB; padding: 0.75rem; border-radius: 0.5rem; flex: 1; }
+    .stat-label { font-size: 0.875rem; color: #6B7280; }
+    .stat-value { font-size: 1.25rem; font-weight: 600; color: #111827; }
+    .loading-indicator {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        color: #4B5563;
+        font-size: 0.875rem;
+    }
+    .loading-indicator.active {
+        display: flex;
+    }
+    .spinner {
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid #E5E7EB;
+        border-top-color: #4B5563;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    .refresh-time {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 0.75rem;
+        color: #6B7280;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8">Network Dashboard</h1>
+    
+    <!-- Punching Devices Section -->
+    <div class="device-card mb-6">
+        <div class="loading-indicator" id="punching-loading">
+            <div class="spinner"></div>
+            <span>Updating...</span>
+        </div>
+        <div class="refresh-time" id="punching-refresh"></div>
+        <h2 class="section-title">
+            <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Punching Devices
+        </h2>
+        <div class="section-stats" id="punching-stats"></div>
+        <div class="device-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" id="punching-devices"></div>
+    </div>
+
+    <!-- DNS Servers Section -->
+    <div class="device-card mb-6">
+        <div class="loading-indicator" id="dns-loading">
+            <div class="spinner"></div>
+            <span>Updating...</span>
+        </div>
+        <div class="refresh-time" id="dns-refresh"></div>
+        <h2 class="section-title">
+            <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+            </svg>
+            DNS Servers
+        </h2>
+        <div class="section-stats" id="dns-stats"></div>
+        <div class="device-grid grid-cols-1 md:grid-cols-2" id="dns-servers"></div>
+    </div>
+
+    <!-- WiFi Devices Section -->
+    <div class="device-card mb-6">
+        <div class="loading-indicator" id="wifi-loading">
+            <div class="spinner"></div>
+            <span>Updating...</span>
+        </div>
+        <div class="refresh-time" id="wifi-refresh"></div>
+        <h2 class="section-title">
+            <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+            </svg>
+            WiFi Access Points
+        </h2>
+        <div class="section-stats" id="wifi-stats"></div>
+        <div class="device-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" id="wifi-devices"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const REFRESH_INTERVAL = 300000; // 5 minutes in milliseconds
+const MAX_RETRIES = 3;
+const RETRY_DELAY = 5000; // 5 seconds
+
+function formatDateTime(date) {
+    return date.toLocaleTimeString();
+}
+
+function createDeviceCard(name, ip, status) {
+    return `
+        <div class="device-item">
+            <div class="flex justify-between items-start">
+                <div>
+                    <div class="device-name">${name}</div>
+                    <div class="device-ip">${ip}</div>
+                </div>
+                <span class="status-badge ${status === 'ONLINE' ? 'status-badge-online' : 'status-badge-offline'}">${status}</span>
+            </div>
+        </div>
+    `;
+}
+
+function createSectionStats(total, online) {
+    return `
+        <div class="stat-item">
+            <div class="stat-label">Total Devices</div>
+            <div class="stat-value">${total}</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Online</div>
+            <div class="stat-value">${online}</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Availability</div>
+            <div class="stat-value">${Math.round((online/total) * 100)}%</div>
+        </div>
+    `;
+}
+
+async function fetchWithRetry(url, retries = MAX_RETRIES) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        return await response.json();
+    } catch (error) {
+        if (retries > 0) {
+            await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
+            return fetchWithRetry(url, retries - 1);
+        }
+        throw error;
+    }
+}
+
+async function updateSection(sectionName, devices) {
+    const container = document.getElementById(`${sectionName}-devices`);
+    const stats = document.getElementById(`${sectionName}-stats`);
+    const loading = document.getElementById(`${sectionName}-loading`);
+    const refresh = document.getElementById(`${sectionName}-refresh`);
+    
+    if (!container || !stats) return;
+    
+    const onlineCount = devices.filter(d => d.status === 'ONLINE').length;
+    
+    stats.innerHTML = createSectionStats(devices.length, onlineCount);
+    container.innerHTML = devices
+        .map(d => createDeviceCard(d.name, d.ip, d.status))
+        .join('');
+    
+    refresh.textContent = `Last updated: ${formatDateTime(new Date())}`;
+}
+
+async function updateStatus() {
+    const sections = {
+        punching: [],
+        dns: [],
+        wifi: []
+    };
+
+    // Show loading indicators
+    Object.keys(sections).forEach(section => {
+        const loading = document.getElementById(`${section}-loading`);
+        if (loading) loading.classList.add('active');
+    });
+
+    try {
+        const data = await fetchWithRetry('/api/status');
+        
+        // Sort devices into sections
+        Object.entries(data).forEach(([device, status]) => {
+            const deviceInfo = {
+                name: device,
+                ip: DEVICES[device] || 'Unknown',
+                status: status
+            };
+            
+            if (device.includes('PUNCHING')) {
+                sections.punching.push(deviceInfo);
+            }
+            else if (device.includes('DNS')) {
+                sections.dns.push(deviceInfo);
+            }
+            else if (device.includes('WIFI')) {
+                sections.wifi.push(deviceInfo);
+            }
+        });
+        
+        // Update each section
+        await Promise.all(Object.entries(sections).map(([sectionName, devices]) => 
+            updateSection(sectionName, devices)
+        ));
+
+    } catch (error) {
+        console.error('Error updating status:', error);
+    } finally {
+        // Hide loading indicators
+        Object.keys(sections).forEach(section => {
+            const loading = document.getElementById(`${section}-loading`);
+            if (loading) loading.classList.remove('active');
+        });
+    }
+}
+
+// Initial update
+updateStatus();
+
+// Set up periodic updates
+setInterval(updateStatus, REFRESH_INTERVAL);
+</script>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Network Monitor{% endblock %}
+
+{% block extra_css %}
+<style>
+    .video-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .video-background video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .video-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: -1;
+    }
+
+    .content-wrapper {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="video-background">
+    <video autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='login.mp4') }}" type="video/mp4">
+    </video>
+</div>
+<div class="video-overlay"></div>
+
+<div class="content-wrapper min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md">
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-2xl">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-center text-gray-900">
+                    Welcome Back
+                </h2>
+                <p class="mt-2 text-center text-gray-600">
+                    Sign in to your account
+                </p>
+            </div>
+
+            <form class="space-y-6" action="/login" method="POST">
+                {% if error %}
+                <div class="rounded-md bg-red-50 p-4">
+                    <div class="text-sm text-red-700">
+                        {{ error }}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="space-y-4">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                        <input id="username" 
+                               name="username" 
+                               type="text" 
+                               required 
+                               class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                               placeholder="Enter your username">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input id="password" 
+                               name="password" 
+                               type="password" 
+                               required 
+                               class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                               placeholder="Enter your password">
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" 
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out">
+                        Sign in
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const video = document.querySelector('video');
+        // Force video load and play
+        video.load();
+        video.play().catch(function(error) {
+            console.log("Video autoplay failed:", error);
+        });
+        
+        // Log video status
+        console.log('Video ready state:', video.readyState);
+        console.log('Video source:', video.currentSrc);
+        
+        // Add event listeners for debugging
+        video.addEventListener('error', function(e) {
+            console.error('Video error:', e);
+        });
+        
+        video.addEventListener('loadeddata', function() {
+            console.log('Video loaded successfully');
+        });
+    });
+</script>
+{% endblock %}

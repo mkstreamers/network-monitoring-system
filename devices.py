@@ -1,0 +1,91 @@
+DEVICES = {
+    "MINES_CCTV": "10.36.129.8",
+    "W.GATE_CCTV": "10.36.129.52",
+    "WORKSHOP_CCTV": "10.36.135.12",
+    "COLONY_CCTV": "10.36.129.53",
+    "OFFICE_CCTV": "10.36.130.55",
+    "W.GATE_IN_CCTV": "10.36.129.55",
+    "W.GATE_OUT_CCTV": "10.36.129.56",
+    "COLONY_A_BLOCK_CCTV": "10.36.129.16",
+    "NEW_CLUB_CCTV": "10.36.130.8",
+    "COLONY_STUDY_CENTER_CCTV": "10.36.129.18",
+    "COLONY_D_BLOCK_CCTV": "10.36.129.17",
+    "COLONY_F_BLOCK_CCTV": "10.36.129.23",
+    "NVR1": "10.36.129.7",
+    "NVR2": "10.36.129.5",
+    "COLONY_GATE_OUT_CCTV": "10.36.130.13",
+    "COLONY_GATE_IN_CCTV": "10.36.130.23",
+    "GT_HOSTEL": "10.36.129.35",
+    "MEDICAL_CCTV": "10.36.129.13",
+    "CLUB_GUEST_HOUSE": "10.36.130.16",
+    "COLONY_E_BLOCK_CCTV": "10.36.129.31",
+    "HELIPAD_CCTV": "10.36.129.49",
+
+    # ISP Monitoring
+    "VODAPHONE_OURSIDE": "122.15.64.180",
+    "VODAPHONE_NEXTHOPE": "122.15.64.177",
+    "BSNL_OURSIDE": "117.239.118.132",
+    "BSNL_NEXTHOPE": "117.239.118.130",
+    "SPIDERNET_OURSIDE": "103.14.58.14",
+    "SPIDERNET_NEXTHOPE": "103.14.58.13",
+
+     # Core Switches and Networking Equipment
+    "COREPRIMARY_SW": "10.36.134.1",
+    "CORESECONDARY_SW":"10.36.134.1",
+    "OFFICE_SW": "10.36.134.8",
+    "ELECTRICAL_CSP": "10.36.134.10",
+    "MEDICAL_SW": "10.36.134.13",
+    "WEBBRIDZE_SW": "10.36.134.14",
+    "WEBBRIDZE_SECURITYSW": "10.36.134.15",
+    "HEMM_SW": "10.36.134.17",
+    "OFFICESW2": "10.36.134.16",
+    "CLUB_SW": "10.36.134.18",
+
+    # Servers and Firewalls
+    "SERVER_1": "10.36.129.4",
+    "SERVER_2": "10.36.129.6",
+    "FIREWALLPRIMARY": "10.36.132.9",
+    "FIREWALLSECONDARY": "10.36.132.9",
+    "SDWN-SERVER": "172.20.165.234",
+    "SAP-SERVER": "172.16.0.173",
+    "SAPINTERNET-SERVER": "172.16.0.211",
+    "FORTUNA_SERVER": "10.36.130.5",
+
+    # Gate Network
+    "W.GATE_BUMBARIAR_IN": "10.36.129.44",
+    "W.GATE_BUMBARIAR_OUT": "10.36.129.45",
+
+    # wifi devices
+    "Office_area_WIFI": "10.36.130.91",
+    "colony_club_2ndfloor_WIFI": "10.36.130.85",
+    "W-gate_W-bridge_WIFI": "10.36.130.79",
+    "colony_club_WIFI": "10.36.130.39",
+    "logestic_controlroom_WIFI": "10.36.130.99",
+    "account_office_WIFI": "10.36.130.94",
+    "CSP_WIFI": "10.36.135.15",
+    "Civiloffice_WIFI": "10.36.135.39",
+    "Unit-head_WIFI": "10.36.131.127",
+    "HEMM_WIFI": "10.36.135.7",
+    "Minesoffice_WIFI": "10.36.135.6",
+    
+    #DNS
+    "DNS-SERVER": "8.8.8.8",
+    "DNS-SERVER-INTERNET": "8.8.4.4",
+
+    #PUNCHING
+    "MAINOFFICE-PUNCHING-IN": "10.36.130.163",
+    "MAINOFFICE-PUNCHING-OUT": "10.36.130.127",
+    "OFFICEGATE-PUNCHING-IN": "10.36.130.18",
+    "OFFICEGATE-PUNCHING-OUT": "10.36.130.19",
+    "COLONYGATE-PUNCHING-IN": "10.36.129.60",
+    "COLONYGATE-PUNCHING-OUT": "10.36.129.61",
+    "W.GATE-PUNCHINGONE-IN": "10.36.129.62",
+    "W.GATE-PUNCHINGONE-OUT": "10.36.129.63",
+    "W.GATE-PUNCHINGTWO-IN": "10.36.129.64",
+    "W.GATE-PUNCHINGTWO-OUT": "10.36.129.65",
+}
+
+FLASK_SECRET_KEY = "your-secret-key"
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "your-secure-password"
+

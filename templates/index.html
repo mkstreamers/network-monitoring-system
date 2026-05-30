@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Network Monitor{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8">Welcome to Network Monitor</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="/dashboard" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+            <h2 class="text-xl font-semibold mb-2">Dashboard</h2>
+            <p class="text-gray-600">View real-time status of all network devices</p>
+        </a>
+        <a href="/network-graph" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+            <h2 class="text-xl font-semibold mb-2">Network Graph</h2>
+            <p class="text-gray-600">Visualize network topology and connections</p>
+        </a>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Network Graph - Network Monitor{% endblock %}
+
+{% block extra_css %}
+<style>
+    #network-container {
+        width: 100%;
+        height: 600px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Network Topology</h1>
+    <div id="network-container"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/api/network-data')
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('network-container');
+            
+            const options = {
+                nodes: {
+                    shape: 'dot',
+                    size: 16,
+                    font: {
+                        size: 12,
+                        color: '#333'
+                    },
+                    borderWidth: 2
+                },
+                edges: {
+                    width: 2,
+                    color: {
+                        color: '#2B7CE9',
+                        highlight: '#1B4C89'
+                    },
+                    smooth: {
+                        type: 'continuous'
+                    }
+                },
+                physics: {
+                    stabilization: true,
+                    barnesHut: {
+                        gravitationalConstant: -80000,
+                        springConstant: 0.001,
+                        springLength: 200
+                    }
+                },
+                groups: {
+                    cctv: {
+                        color: {background: '#4CAF50', border: '#388E3C'},
+                        title: 'CCTV System'
+                    },
+                    core: {
+                        color: {background: '#2196F3', border: '#1976D2'},
+                        title: 'Core Network'
+                    },
+                    isp: {
+                        color: {background: '#FFC107', border: '#FFA000'},
+                        title: 'ISP Connection'
+                    },
+                    other: {
+                        color: {background: '#9E9E9E', border: '#616161'},
+                        title: 'Other Devices'
+                    }
+                }
+            };
+
+            // Create the network visualization
+            const network = new vis.Network(container, data, options);
+
+            // Add event listeners for interactivity
+            network.on('selectNode', function(params) {
+                if (params.nodes.length === 1) {
+                    const nodeId = params.nodes[0];
+                    const node = data.nodes.find(n => n.id === nodeId);
+                    if (node) {
+                        alert(`Device: ${node.label}\nIP: ${node.ip}`);
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading network data:', error);
+            document.getElementById('network-container').innerHTML = 
+                '<div class="alert alert-danger">Error loading network data</div>';
+        });
+});
+</script>
+{% endblock %} 
